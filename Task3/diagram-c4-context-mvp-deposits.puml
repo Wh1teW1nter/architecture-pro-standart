@@ -1,0 +1,41 @@
+@startuml diagram-c4-context-mvp-deposits
+title C4 Context — MVP онлайн-заявки на депозит (банк «Стандарт»)
+
+skinparam rectangleRoundCorner 12
+skinparam shadowing false
+skinparam defaultFontSize 11
+skinparam ArrowThickness 2
+
+left to right direction
+
+actor "Клиент\n(новый или действующий)" as PersonClient #E3F2FD
+actor "Оператор\nкол-центра" as PersonCC #FFF9C4
+actor "Сотрудник БО\n(депозиты)" as PersonBO #FFF9C4
+
+rectangle "**Сайт банка**\nPHP + React\nпубличный канал" as SystemSite <<Software System>> #E8F5E9
+rectangle "**Интернет-банк**\nASP.NET MVC\n.NET Framework 4.5" as SystemIB <<Software System>> #E8F5E9
+rectangle "**Сервис онлайн-заявок\nна депозиты**\nREST API + MS SQL\nновый продукт банка" as SystemDO <<Software System>> #C8E6C9
+rectangle "**Система кол-центра**\nJava Spring Boot, React\nPostgreSQL" as SystemCC <<Software System>> #ECEFF1
+rectangle "**АБС**\nDelphi-клиент\nOracle / PL-SQL" as SystemABS <<Software System>> #ECEFF1
+cloud "**СМС-шлюз**\nтелеком-оператор" as ExtSMS <<External System>> #FFEBEE
+
+PersonClient --> SystemSite : **HTTPS (TLS 1.2+)**\nкаталог депозитов,\nзаявка: ФИО, телефон
+PersonClient --> SystemIB : **HTTPS (TLS 1.2+)**\nкаталог (базовые +\nперсональные ставки),\nзаявка: счёт, сумма,\nподтверждение **СМС-кодом**
+
+SystemSite --> SystemDO : **REST**\nактуальные ставки,\nсоздание заявки
+SystemIB --> SystemDO : **REST**\nставки, создание заявки\n**без** прямого доступа\nк API/БД АБС (+R1)
+
+SystemDO --> SystemCC : **REST**\nсоздание обращения /\nлида (заявки с сайта)
+SystemDO --> ExtSMS : **OTP и статусы**\n(уведомления клиенту)
+SystemDO --> SystemABS : **Асинхронно**\n(outbox / интеграционный\nадаптер): заявки,\nобновление read-model\nставок из Oracle
+
+PersonCC --> SystemCC : обработка\nобращения, особые условия
+PersonBO --> SystemABS : подтверждение условий\nв АБС, открытие депозита,\nинициация **СМС**\n(по процессу банка)
+
+note bottom of SystemDO
+  **Архитектурный инвариант MVP:** пиковая онлайн-нагрузка
+  от сайта и ИБ **не** пишется напрямую в Oracle АБС (R3, +R1).
+  Источник истины по ставкам — **АБС**; для каналов — read-model в MS SQL.
+end note
+
+@enduml
