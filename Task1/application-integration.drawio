@@ -1,0 +1,233 @@
+<mxfile host="app.diagrams.net" modified="2026-04-11T00:00:00.000Z" agent="Cursor" version="22.0.0" type="device">
+  <diagram id="integration" name="Интеграции и участники">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t0" value="Схема интеграции приложений и участников процессов&#xa;(депозиты / накопительные счета и кредитный процесс)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="900" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="lane-h" value="Участники (роли)" style="swimlane;horizontal=0;startSize=30;fillColor=#FFF2CC;strokeColor=#D6B656;fontStyle=1;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="200" height="520" as="geometry" />
+        </mxCell>
+        <mxCell id="p-client" value="Клиент" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAEEFF;strokeColor=#6C8EBF;fontSize=11;" vertex="1" parent="lane-h">
+          <mxGeometry x="50" y="50" width="100" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="p-front" value="Фронт-офис&#xa;(отделение)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=10;" vertex="1" parent="lane-h">
+          <mxGeometry x="35" y="130" width="130" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="p-cc" value="Оператор&#xa;кол-центра" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=10;" vertex="1" parent="lane-h">
+          <mxGeometry x="35" y="210" width="130" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="p-depbo" value="БО&#xa;депозитов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="lane-h">
+          <mxGeometry x="35" y="290" width="130" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="p-credbo" value="БО&#xa;кредитов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="lane-h">
+          <mxGeometry x="35" y="370" width="130" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="p-credit" value="Сотрудник&#xa;кредитования" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=10;" vertex="1" parent="lane-h">
+          <mxGeometry x="35" y="450" width="130" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-site" value="Сайт&#xa;PHP + React" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="280" y="100" width="140" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-ib" value="Интернет-банк&#xa;ASP.NET MVC, MS SQL&#xa;(монолит)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="280" y="180" width="140" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-cc" value="Система кол-центра&#xa;Java Spring, React,&#xa;PostgreSQL (микросервисы)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="280" y="280" width="160" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-abs" value="АБС&#xa;Delphi-клиент, Oracle,&#xa;логика PL/SQL" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#F5F5F5;strokeColor=#666666;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="500" y="160" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-sms" value="СМС-шлюз →&#xa;телеком-оператор" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="500" y="310" width="160" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-conv" value="Кредитный конвейер&#xa;Camunda BPM, Oracle" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#DAEEFF;strokeColor=#6C8EBF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="780" y="120" width="190" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-score" value="Система скоринга&#xa;Python / Flask API,&#xa;PostgreSQL, ML" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#DAEEFF;strokeColor=#6C8EBF;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="780" y="220" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-bki" value="Бюро кредитных&#xa;историй (внешнее)&#xa;REST API" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#F8CECC;strokeColor=#B85450;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="228" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="sys-manual" value="E-mail, Excel&#xa;(неавтоматизировано:&#xa;ставки, согласования)" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#FFFFCC;strokeColor=#FF9900;size=14;fontSize=9;align=left;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="780" y="330" width="200" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1" value="Легенда: сплошная линия — интеграция систем; пунктир — ручной обмен; красный текст — суточные пакеты" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontSize=10;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="92" width="360" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="e-front-abs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=9;" edge="1" parent="1" source="p-front" target="sys-abs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-front-abs-l" value="депозит: договор, сканы;&#xa;кредит: заявка в АБС" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;" vertex="1" connectable="0" parent="e-front-abs">
+          <mxGeometry x="-0.1" y="1" relative="1" as="geometry">
+            <mxPoint x="20" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-front-manual" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;endFill=1;strokeColor=#B85450;fontSize=9;" edge="1" parent="1" source="p-front" target="sys-manual">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="260" y="248" />
+              <mxPoint x="260" y="366" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-front-manual-l" value="запрос ставки&#xa;(письмо)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;fontColor=#B85450;" vertex="1" connectable="0" parent="e-front-manual">
+          <mxGeometry x="-0.2" y="2" relative="1" as="geometry">
+            <mxPoint x="-42" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-depbo-manual" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;endFill=1;strokeColor=#B85450;" edge="1" parent="1" source="p-depbo" target="sys-manual">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="318" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-depbo-manual-l" value="Excel ставок,&#xa;переписка с кредитами" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;fontColor=#B85450;" vertex="1" connectable="0" parent="e-depbo-manual">
+          <mxGeometry x="-0.3" y="1" relative="1" as="geometry">
+            <mxPoint x="10" y="-14" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-credit-manual" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;endFill=1;strokeColor=#B85450;" edge="1" parent="1" source="p-credit" target="sys-manual">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="478" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-credit-manual-l" value="данные по риску&#xa;для VIP-ставки" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;fontColor=#B85450;" vertex="1" connectable="0" parent="e-credit-manual">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-cc-sys" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="p-cc" target="sys-cc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cc-abs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="sys-cc" target="sys-abs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cc-abs-l" value="обращения,&#xa;заявки в АБС" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;" vertex="1" connectable="0" parent="e-cc-abs">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-depbo-abs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="p-depbo" target="sys-abs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="318" />
+              <mxPoint x="460" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-depbo-abs-l" value="обработка&#xa;заявок, ставка" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;" vertex="1" connectable="0" parent="e-depbo-abs">
+          <mxGeometry x="-0.1" y="1" relative="1" as="geometry">
+            <mxPoint x="-6" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-abs-sms" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="sys-abs" target="sys-sms">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-abs-sms-l" value="СМС клиенту&#xa;о ставке депозита" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;" vertex="1" connectable="0" parent="e-abs-sms">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-ib-abs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#0066CC;" edge="1" parent="1" source="sys-ib" target="sys-abs">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ib-abs-l" value="прямой доступ&#xa;к БД АБС (текущая&#xa;интеграция ИБ)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;fontColor=#0066CC;" vertex="1" connectable="0" parent="e-ib-abs">
+          <mxGeometry x="-0.1" y="2" relative="1" as="geometry">
+            <mxPoint x="-28" y="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-abs-conv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#B85450;dashed=1;" edge="1" parent="1" source="sys-abs" target="sys-conv">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-abs-conv-l" value="заявки в конвейер&#xa;(≈ 1× в сутки, БД)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;fontColor=#B85450;" vertex="1" connectable="0" parent="e-abs-conv">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-conv-score" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="sys-conv" target="sys-score">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-conv-score-l" value="вызов скоринга&#xa;(REST, онлайн)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;" vertex="1" connectable="0" parent="e-conv-score">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-score-bki" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="sys-score" target="sys-bki">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-score-bki-l" value="онлайн-запрос&#xa;к БКИ" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;" vertex="1" connectable="0" parent="e-score-bki">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-score-abs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#B85450;dashed=1;" edge="1" parent="1" source="sys-score" target="sys-abs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="256" />
+              <mxPoint x="720" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-score-abs-l" value="данные клиента /&#xa;платежи (пакеты,&#xa;сутки)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;fontColor=#B85450;" vertex="1" connectable="0" parent="e-score-abs">
+          <mxGeometry x="-0.1" y="1" relative="1" as="geometry">
+            <mxPoint x="-34" y="6" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-conv-abs-back" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#B85450;dashed=1;" edge="1" parent="1" source="sys-conv" target="sys-abs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="660" y="152" />
+              <mxPoint x="660" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-conv-abs-back-l" value="решение, проведения&#xa;кредита (≈ 1× в сутки)" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;fontColor=#B85450;" vertex="1" connectable="0" parent="e-conv-abs-back">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint x="18" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-credbo-conv" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;" edge="1" parent="1" source="p-credbo" target="sys-conv">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="720" y="398" />
+              <mxPoint x="720" y="152" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-credbo-conv-l" value="работа в&#xa;кредитном конвейере" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;" vertex="1" connectable="0" parent="e-credbo-conv">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint x="24" y="-4" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-client-front" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;dashed=1;strokeColor=#666666;" edge="1" parent="1" source="p-client" target="p-front">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-client-front-l" value="визит / звонок&#xa;в отделение" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=8;" vertex="1" connectable="0" parent="e-client-front">
+          <mxGeometry x="-0.2" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="box-dep" value="Депозитный процесс (текущий): ставка часто определяется вручную (Excel, почта), согласование с кредитным блоком без общей БД; клиент ждёт в отделении." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF4E6;strokeColor=#CC6600;align=left;verticalAlign=top;fontSize=10;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="640" width="560" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="box-cred" value="Кредитный процесс: АБС → суточная выгрузка в конвейер → скоринг (онлайн БКИ + пакетные данные из АБС/других БД) → решение сотрудника → обратно в АБС суточным пакетом для проведений." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E6F2FF;strokeColor=#6C8EBF;align=left;verticalAlign=top;fontSize=10;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="620" y="640" width="550" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="box-barrier" value="Барьер для мгновенного цифрового депозита в ИБ: нет сервисного расчёта ставки в реальном времени; ручные шаги и суточные интеграции; разрыв данных между депозитным и кредитным контурами; ИБ завязан на прямую БД АБС без выделенного API продукта «депозит»." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFCCCC;strokeColor=#B85450;align=left;verticalAlign=top;fontSize=10;spacingLeft=8;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="710" width="1130" height="56" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

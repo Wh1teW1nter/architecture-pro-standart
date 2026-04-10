@@ -1,0 +1,190 @@
+<mxfile host="app.diagrams.net" modified="2026-04-11T00:00:00.000Z" agent="Cursor" version="22.0.0" type="device">
+  <diagram id="landscape" name="IT-ландшафт">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="0" arrows="0" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Карта текущего IT-ландшафта банка «Стандарт»&#xa;(строки — элементы оргструктуры, столбцы — бизнес-возможности 2-го уровня)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=14;fontStyle=1" vertex="1" parent="1">
+          <mxGeometry x="40" y="10" width="1480" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="h-g1" value="Продажи и маркетинг" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C8EBF;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="280" y="70" width="570" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="h-g2" value="Поддержка операционных процессов" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#6C8EBF;fontColor=#FFFFFF;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="850" y="70" width="570" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="c0" value="Организационная единица" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="106" width="240" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="Продажи в сети&#xa;отделений" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;fontStyle=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="280" y="106" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="Продажи через&#xa;кол-центр" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;fontStyle=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="470" y="106" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Digital-оповещения&#xa;клиентов" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;fontStyle=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="660" y="106" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="Обслуживание&#xa;депозитных процессов" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;fontStyle=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="850" y="106" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="Обслуживание&#xa;кредитных процессов" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;fontStyle=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="106" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="Управление&#xa;договорами" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#DAE8FC;fontStyle=1;align=center;verticalAlign=middle;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="106" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="r1n" value="Управление обслуживанием в сети отделений&#xa;(фронт-офис)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;fontStyle=1;align=left;verticalAlign=middle;fontSize=10;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="156" width="240" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-1" value="АБС (десктоп): приём клиента,&#xa;создание продукта&#xa;Эл. почта ↔ бэк-офис (ставки)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="280" y="156" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-2" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="470" y="156" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-3" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="660" y="156" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-4" value="Запрос индивид. ставки&#xa;через письмо в БО депозитов" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="850" y="156" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-5" value="Ввод заявки на кредит в АБС" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fontSize=9;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="156" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r1-6" value="АБС: открытие депозита,&#xa;печать/выдача документов,&#xa;сканирование в АБС" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="156" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r2n" value="Кол-центр банка" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;fontStyle=1;align=left;verticalAlign=middle;fontSize=10;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="228" width="240" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-1" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="280" y="228" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-2" value="Система кол-центра&#xa;(CRM/КЦ) → интеграция&#xa;с АБС (обращения)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="470" y="228" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-3" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="660" y="228" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-4" value="Обработка предзаявок&#xa;в АБС (БО депозитов),&#xa;расчёт ставки" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="850" y="228" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-5" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="228" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r2-6" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="228" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r3n" value="Партнёрский кол-центр" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;fontStyle=1;align=left;verticalAlign=middle;fontSize=10;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="300" width="240" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r3-1" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="280" y="300" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r3-2" value="Внешняя платформа,&#xa;скрипты от банка&#xa;(ограниченный контур ИТ)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="470" y="300" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r3-3" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="660" y="300" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r3-4" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="850" y="300" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r3-5" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="300" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r3-6" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="300" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r4n" value="Управление депозитными&#xa;продуктами (бэк-офис)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;fontStyle=1;align=left;verticalAlign=middle;fontSize=10;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="372" width="240" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-1" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="280" y="372" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-2" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="470" y="372" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-3" value="СМС об одобренной ставке:&#xa;отправка через АБС →&#xa;СМС-шлюз → оператор" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="660" y="372" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-4" value="Excel (ставки), ежедневные&#xa;файлы по почте; АБС;&#xa;переписка с кредитным БО&#xa;(разделение доступа)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="850" y="372" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-5" value="Запросы к кредитному БО&#xa;для оценки риска по VIP" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="372" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r4-6" value="Фиксация условий и&#xa;обработка в АБС" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;fontSize=9;spacingLeft=6;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="372" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r5n" value="Управление кредитными&#xa;продуктами (бэк-офис)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E1D5E7;fontStyle=1;align=left;verticalAlign=middle;fontSize=10;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="240" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r5-1" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="280" y="460" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r5-2" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="470" y="460" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r5-3" value="—" style="rounded=0;whiteSpace=wrap;html=1;align=center;verticalAlign=middle;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="660" y="460" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r5-4" value="Ответы депозитному БО&#xa;(риск по клиенту) —&#xa;вручную, без сквозного&#xa;доступа к данным депозитов" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="850" y="460" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r5-5" value="Кредитный конвейер&#xa;(Camunda); система скоринга&#xa;(Flask/API); выгрузки из АБС&#xa;и конвейера в скоринг (сутки)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="460" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r5-6" value="Решение в конвейере;&#xa;обратная выгрузка в АБС&#xa;(проведения — сутки)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="460" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r6n" value="Управление IT" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#D5E8D4;fontStyle=1;align=left;verticalAlign=middle;fontSize=10;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="548" width="240" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r6-1" value="Сайт (маркетинг);&#xa;интернет-банк (ограниченный&#xa;функционал); инфра ЦОД" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="280" y="548" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r6-2" value="Эксплуатация и доработки&#xa;платформы кол-центра&#xa;(совместно с подрядчиком)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="470" y="548" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r6-3" value="СМС-шлюз, интеграция&#xa;с телеком-оператором" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="660" y="548" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r6-4" value="АБС (Oracle), ИБ (MS SQL),&#xa;интеграция ИБ↔БД АБС" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="850" y="548" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r6-5" value="Конвейер, скоринг,&#xa;API бюро кредитных историй" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="548" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r6-6" value="Поддержка хранения&#xa;договорной информации&#xa;в АБС и смежных БД" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="548" width="190" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="r7n" value="Команда цифровой&#xa;трансформации розничного бизнеса" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F8CECC;fontStyle=1;align=left;verticalAlign=middle;fontSize=10;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="636" width="240" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r7-1" value="Приоритеты развития&#xa;ИБ и сайта (лидогенерация)" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="280" y="636" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r7-2" value="Требования к омниканальности&#xa;и сквозным заявкам" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="470" y="636" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r7-3" value="Единые стандарты&#xa;коммуникаций" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="660" y="636" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r7-4" value="Целевое состояние:&#xa;авторасчёт ставок,&#xa;без ручного Excel" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="850" y="636" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r7-5" value="Онлайн-заявки,&#xa;предодобрение" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="636" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="r7-6" value="Электронный договорной&#xa;контур, сокращение бумаги" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=9;spacingLeft=6;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="1230" y="636" width="190" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Примечание: узкие места для мгновенного цифрового депозита — ручной расчёт ставок (Excel/почта), разделение доступа депозит/кредит без машиночитаемого обмена, пакетные (суточные) интеграции в кредитном контуре, прямой доступ ИБ к БД АБС." style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#FFFFCC;strokeColor=#FF9900;align=left;verticalAlign=top;fontSize=10;spacingLeft=10;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="40" y="730" width="1380" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
