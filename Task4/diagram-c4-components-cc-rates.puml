@@ -1,0 +1,56 @@
+@startuml diagram-c4-components-cc-rates
+title C4 Components — ставки для КЦ и файловая поставка партнёру (фрагмент решения)
+
+skinparam shadowing false
+skinparam defaultFontSize 10
+skinparam linetype ortho
+
+package "Система кол-центра банка" as P_CC #ECEFF1 {
+  [UI оператора\n«Депозитные ставки»] as CC_UI
+  [BFF / адаптер\nинтеграции] as CC_BFF
+  [Кэш ставок\n(короткий TTL)] as CC_Cache
+  CC_UI --> CC_BFF
+  CC_BFF --> CC_Cache
+}
+
+package "Сервис онлайн-заявок на депозиты" as P_DO #C8E6C9 {
+  [**Internal Rates API**\nGET /internal/...\nдепозитные ставки] as DO_API
+  [**Воркер синхронизации**\nАБС → read-model] as DO_Sync
+  [**Read-model\nставок (MS SQL)**] as DO_RM
+  [**Воркер экспорта файла**\nCSV/XML + версия схемы] as DO_Exp
+  [**SFTP-клиент**\nretry, идемпотентность] as DO_SFTP
+  DO_Sync --> DO_RM
+  DO_API --> DO_RM : чтение
+  DO_Exp --> DO_RM : чтение
+  DO_Exp --> DO_SFTP
+}
+
+cloud "**SFTP-сервер\n(банк / DMZ)**" as SFTP #FFE0B2
+
+package "АБС (упрощённо)" as P_ABS #F5F5F5 {
+  [Справочник ставок\n+ бизнес-правила] as ABS_Rates
+  database "Oracle" as ORA
+  ABS_Rates --> ORA
+}
+
+package "Внешняя ИС\nпартнёрского КЦ" as P_EXT #FFEBEE {
+  [Импорт файла\nв справочник\nоператора] as PART_IMP
+}
+
+CC_BFF --> DO_API : **mTLS / OAuth2**\nвнутренний контур
+CC_Cache ..> DO_API : при промахе
+
+DO_Sync --> ORA : **контролируемый\nимпорт** (как ADR-001)
+
+DO_SFTP --> SFTP : **put** файла
+PART_IMP --> SFTP : **get** файла
+
+note right of DO_Exp
+  **NFR:** только публичные\nпараметры продуктов,\nбез ПДн клиентов.
+end note
+
+note bottom of CC_Cache
+  Снижение нагрузки на сервис заявок\nпри всплеске звонков (кампания).
+end note
+
+@enduml

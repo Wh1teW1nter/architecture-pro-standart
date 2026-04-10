@@ -1,0 +1,53 @@
+@startuml diagram-c4-context-credit-online
+title C4 Context — онлайн-кредит (год после MVP), только значимые для кейса системы
+
+skinparam rectangleRoundCorner 12
+skinparam shadowing false
+skinparam defaultFontSize 11
+
+left to right direction
+
+actor "Клиент\n(новый / действующий)" as Client #E3F2FD
+actor "Менеджер\nотделения" as Mgr #FFF9C4
+actor "Сотрудник БО\nкредитов" as BO #FFF9C4
+
+rectangle "**Сайт**\nPHP + React" as Site <<Software System>> #E8F5E9
+rectangle "**Интернет-банк**\nASP.NET MVC" as IB <<Software System>> #E8F5E9
+rectangle "**Сервис онлайн-\nкредитных заявок (COS)**\nновый продукт" as COS <<Software System>> #C8E6C9
+rectangle "**Кредитный конвейер**\nCamunda BPM\nOracle" as Conv <<Software System>> #BBDEFB
+rectangle "**Система скоринга**\nPython / Flask\nPostgreSQL" as Score <<Software System>> #BBDEFB
+cloud "**Бюро кредитных\nисторий (БКИ)**" as BKI <<External System>> #FFCDD2
+rectangle "**АБС**\nDelphi / Oracle" as ABS <<Software System>> #ECEFF1
+cloud "**СМС-шлюз**" as SMS <<External System>> #FFE0B2
+
+Client --> Site : HTTPS\nкаталог, заявка,\nпаспорт (опц.)
+Client --> IB : HTTPS\nкаталог, предодобрение,\nзаявка + OTP
+
+Site --> COS : **REST**\nбез доступа к АБС
+IB --> COS : **REST**\nбез прямого\nонлайн-доступа\nк АБС (+R1)
+
+COS --> Conv : **Параллельный канал**\nстарт / сообщения\nCamunda REST\n(не суточный ETL)
+COS --> Score : **REST**\nонлайн-скоринг\n(точечно по заявке)
+Score --> BKI : **REST**\nонлайн (P4)
+
+COS --> SMS : OTP / статусы\nзаявки (F8, F11)
+
+BO --> Conv : работа в\nкредитном конвейере
+Mgr --> ABS : поиск заявки\nпо сквозному ID,\nпродолжение (F9)
+
+Conv --> ABS : **Асинхронно**\nитоги, проведения\n(адаптеры; не\nпиковый OLTP\nот интернета)
+
+note bottom of COS
+  **Инвариант F12/+R4:** онлайн-заявка
+  **не ждёт** ночной выгрузки из АБС
+  для попадания в конвейер.
+end note
+
+note right of Conv
+  Классический поток отделения
+  **АБС → сутки → конвейер**
+  сохраняется параллельно;
+  на схеме не детализирован.
+end note
+
+@enduml

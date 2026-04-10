@@ -1,0 +1,85 @@
+@startuml diagram-c4-components-credit-online
+title C4 Components — онлайн-кредит: COS, конвейер, скоринг (фрагмент)
+
+skinparam shadowing false
+skinparam defaultFontSize 10
+skinparam linetype ortho
+
+package "Сайт / ИБ (каналы)" as CH #E8F5E9 {
+  [Публичные и ИБ-формы\nкредитных заявок] as UI
+}
+
+package "Сервис онлайн-кредитных заявок (COS)" as P_COS #C8E6C9 {
+  [**Public / Partner API**\nTLS, rate limit] as COS_API
+  [**Политика скоринга**\nполный vs упрощённый\nпуть (F10)] as COS_SCP
+  [**Адаптер Camunda**\nstart process / correlate\nbusiness key] as COS_CAM
+  [**Read-model продуктов**\nиз конвейера] as COS_CAT
+  database "СУБД заявок\nидемпотентность,\noutbox" as COS_DB
+  [**Адаптер → АБС**\nасинхронная выгрузка] as COS_ABS
+  COS_API --> COS_SCP
+  COS_API --> COS_CAT
+  COS_SCP --> COS_CAM
+  COS_API --> COS_DB
+  COS_CAM --> COS_DB
+  COS_CAM --> COS_ABS : не блокирует\nклиентский ответ
+}
+
+package "Кредитный конвейер (Camunda)" as P_CONV #BBDEFB {
+  [**REST API Camunda**] as CAM_REST
+  [**Движок BPMN**] as CAM_ENG
+  database "Oracle\n(конвейер)" as CAM_DB
+  CAM_REST --> CAM_ENG
+  CAM_ENG --> CAM_DB
+}
+
+package "Система скоринга" as P_SC #BBDEFB {
+  [**REST API скоринга**] as SC_API
+  [**ML / правила**] as SC_ML
+  database "PostgreSQL" as SC_PG
+  SC_API --> SC_ML
+  SC_ML --> SC_PG
+}
+
+cloud "**БКИ**" as BKI #FFCDD2
+
+package "АБС" as P_ABS #ECEFF1 {
+  [**Импорт итогов\nонлайн-заявок**] as ABS_IMP
+  database "Oracle АБС" as ABS_ORA
+  ABS_IMP --> ABS_ORA
+}
+
+cloud "**СМС**" as SMS #FFE0B2
+
+package "**OTP / Notification**\n(банк)" as P_OTP #FFF9C4 {
+  [**OTP verify**] as OTP
+}
+
+UI --> COS_API : REST
+UI --> OTP : **ИБ:** СМС-код (F10)
+
+COS_SCP --> SC_API : синхронный\nвызов по заявке\n(P2: без batch\nна горячем пути)
+SC_API --> BKI : онлайн
+SC_ML ..> SC_PG : исторические /\nпакетные данные\n(не на критическом\nпути «новый клиент»)
+
+COS_CAM --> CAM_REST : **F12:** немедленный\nстарт / message
+
+CAM_ENG --> SC_API : delegate\n(service task)\nв процессе BPMN
+
+COS_API --> SMS : F8, F11\nчерез outbox /\nintegration
+
+COS_ABS --> ABS_IMP : очередь /\nпакеты (R3)
+
+note right of COS_CAM
+  **Параллельный канал** к ночному
+  **АБС → конвейер**: заявка
+  попадает в Camunda **сразу**
+  после онлайн-подачи.
+end note
+
+note bottom of SC_API
+  Упрощённый скоринг (F10) —
+  меньше полей / кэш модели;
+  без фоновых предрасчётов (P2).
+end note
+
+@enduml

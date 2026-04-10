@@ -1,0 +1,81 @@
+@startuml diagram-c4-containers-mvp-deposits
+title C4 Containers — MVP депозиты (детализация интернет-банка и АБС)
+
+skinparam shadowing false
+skinparam defaultFontSize 10
+skinparam linetype ortho
+
+actor "Клиент" as C #E3F2FD
+
+package "Сайт (PHP + React)" as P_SITE #E8F5E9 {
+  [Публичный фронт\nкаталог и форма заявки] as SiteFE
+}
+
+package "Интернет-банк\n<<детализация>>" as P_IB #E3F2FD {
+  [Веб-слой\nASP.NET MVC\n(views / controllers)] as IBWeb
+  [Модуль «Депозиты MVP»\nтонкий слой:\nвызовы REST] as IBDep
+  [Существующее ядро ИБ\n(платежи, карты,\nпрочий функционал)] as IBCore
+  database "MS SQL\nБД интернет-банка" as IBDB
+  IBWeb --> IBDep : локальные вызовы
+  IBWeb --> IBCore : существующие\nсценарии
+  IBDep --> IBDB : технические данные\n(сессии, кэш UI —\nпо необходимости)
+}
+
+package "Сервис онлайн-заявок\nна депозиты (новый)" as P_DO #C8E6C9 {
+  [REST API\nприём заявок,\nвыдача ставок\n(read-model)] as DOApi
+  [Подсистема OTP /\nуведомлений\n(C#)] as DOOtp
+  [Воркер синхронизации\nс АБС + outbox] as DOSync
+  database "MS SQL\nзаявки, статусы,\noutbox,\nread-model ставок" as DODB
+  DOApi --> DODB
+  DOApi --> DOOtp : внутренний вызов
+  DOSync --> DODB : чтение outbox /\nобновление read-model
+}
+
+package "Система кол-центра" as P_CC #ECEFF1 {
+  [Бэкенд КЦ\nмикросервисы] as CCApi
+  database "PostgreSQL" as CCPG
+  CCApi --> CCPG
+}
+
+package "АБС\n<<детализация>>" as P_ABS #ECEFF1 {
+  [Толстый клиент\nDelphi\n(фронт / БО)] as ABSUI
+  database "Oracle\n(учёт, договоры,\nсправочники)" as ABSDB
+  package "Доработки MVP" {
+    [Справочник /\nпроцедуры\n**ставок депозитов**] as ABSRates
+    [Сущность и процесс\n**онлайн-заявки**\nна депозит] as ABSApp
+    [PL/SQL\nбизнес-логика] as ABSPlsql
+  }
+  ABSUI --> ABSDB : клиентское подключение
+  ABSRates --> ABSDB
+  ABSApp --> ABSDB
+  ABSPlsql --> ABSDB
+}
+
+cloud "СМС-шлюз /\nоператор" as SMS #FFEBEE
+
+C --> SiteFE : HTTPS
+C --> IBWeb : HTTPS
+
+SiteFE --> DOApi : **REST + TLS**\nUC-1
+IBDep --> DOApi : **REST + TLS**\nUC-2 (заявка)
+IBDep --> DOOtp : **REST + TLS**\nзапрос / проверка OTP\n(без ядра подрядчика)
+
+DOApi --> CCApi : **REST**\nсоздание обращения\n(сайт)
+DOOtp --> SMS
+
+DOSync --> ABSDB : **Интеграция**\nимпорт заявок,\nрепликация ставок\nв read-model сервиса\n(частота ограничена,\nrate limit)
+
+ABSUI --> ABSApp : работа БО:\nподтверждение,\nоткрытие депозита
+ABSUI --> ABSRates : согласование ставок\nс участием кредитного БО\n(политика доступа в АБС)
+
+note bottom of IBDep
+  **+R1:** новый поток **не** использует существующую
+  прямую связь ИБ с БД АБС для заявок на депозит.
+end note
+
+note bottom of DOSync
+  **R3:** снижение пиковой нагрузки на Oracle —
+  только управляемые пакеты / API адаптера, не публичный интернет-шлюз к АБС.
+end note
+
+@enduml

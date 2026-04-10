@@ -1,0 +1,36 @@
+@startuml diagram-c4-context-cc-rates
+title C4 Context — публикация депозитных ставок для КЦ банка и партнёра (ADR-002)
+
+skinparam rectangleRoundCorner 12
+skinparam shadowing false
+skinparam defaultFontSize 11
+
+left to right direction
+
+actor "Оператор\nкол-центра\nбанка" as OpBank #FFF9C4
+actor "Оператор\nпартнёрского КЦ" as OpPart #FFF9C4
+actor "Клиент\n(звонок)" as Client #E3F2FD
+
+rectangle "**Система кол-центра\nбанка**\nJava / React / PostgreSQL" as SysCC <<Software System>> #ECEFF1
+rectangle "**Сервис онлайн-заявок\nна депозиты**\n(read-model ставок)" as SysDO <<Software System>> #C8E6C9
+rectangle "**АБС**\nисточник истины\nпо ставкам (Oracle)" as SysABS <<Software System>> #ECEFF1
+storage "**SFTP / файловый\nкаталог**" as SFTP <<Infrastructure>> #FFE0B2
+rectangle "**Внешняя ИС\nпартнёрского КЦ**" as SysPart <<Software System>> #FFEBEE
+
+Client --> OpBank : звонок
+Client --> OpPart : звонок\n(при подключении\nпартнёра)
+
+OpBank --> SysCC : работа\nоператора
+SysCC --> SysDO : **HTTPS внутри банка**\nread-only API\nактуальных ставок
+
+SysDO --> SFTP : **выкладка файла**\nпо расписанию /\nвнеплановая
+SysPart --> SFTP : **забор файла**\n(без API в банк)
+
+SysDO --> SysABS : **синхронизация\nread-model**\n(как в ADR-001)\nбез прямого доступа\nоператоров к Oracle
+
+note bottom of SysDO
+  **Инвариант:** КЦ банка не обращается к Oracle АБС.
+  Партнёр не вызывает REST банка — только **файл по SFTP**.
+end note
+
+@enduml
